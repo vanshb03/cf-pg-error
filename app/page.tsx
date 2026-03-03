@@ -18,12 +18,12 @@ export default async function Home() {
         </div>
 
         <div className="p-6">
-          {!result.success ? (
+          {!(result as any).success ? (
             <div className="p-4 rounded-md bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400">
               <p className="font-semibold">Error loading data:</p>
-              <p className="font-mono text-sm mt-1">{result.error}</p>
+              <p className="font-mono text-sm mt-1">{(result as any).error}</p>
             </div>
-          ) : result.data && result.data.length > 0 ? (
+          ) : (result as any).data && (result as any).data.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -35,7 +35,7 @@ export default async function Home() {
                   </tr>
                 </thead>
                 <tbody className="text-sm text-zinc-800 dark:text-zinc-200">
-                  {result.data.map((row) => (
+                  {(result as any).data.map((row: any) => (
                     <tr key={row.id} className="border-b border-zinc-100 dark:border-zinc-800/50 last:border-0 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
                       <td className="py-3 pr-4 font-mono text-xs">{row.id}</td>
                       <td className="py-3 pr-4 font-medium">{row.alias}</td>

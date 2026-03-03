@@ -1,7 +1,7 @@
 name = "app2"
 main = ".open-next/worker.js"
 compatibility_date = "2026-03-01"
-compatibility_flags = ["nodejs_compat"]
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 
 [assets]
 binding = "ASSETS"
@@ -14,3 +14,11 @@ binding = "IMAGES"
 binding = "buns"
 id = "6526a1a1d0fd483e81f87550898842f2"
 localConnectionString = "postgresql://postgres.{supabase}:{password}@aws-1-us-east-2.pooler.supabase.com:6543/postgres"
+
+[observability]
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+[observability.traces]
+enabled = false

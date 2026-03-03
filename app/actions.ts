@@ -1,13 +1,11 @@
 "use server";
 
-import { getDbAsync } from "@/lib/db";
-import { gamertagAlias } from "@/lib/schema/pg";
+import { fetchFromDbApi } from "@/lib/api";
 
 export async function getGamertagAliases() {
     try {
-        const db = await getDbAsync();
-        const result = await db.select().from(gamertagAlias);
-        return { success: true, data: result };
+        const result = await fetchFromDbApi('/gamertags', { cache: 'no-store' });
+        return result;
     } catch (error: any) {
         console.error("Error fetching gamertag aliases:", error);
         return { success: false, error: error.message };
